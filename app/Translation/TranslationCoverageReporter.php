@@ -128,14 +128,14 @@ final class TranslationCoverageReporter
         }
 
         global $wpdb;
-        $count = (int) $wpdb->get_var(
+        $found = (int) $wpdb->get_var(
             $wpdb->prepare(
-                'SELECT COUNT(*) FROM %i WHERE language_code = %s AND status IN ("published", "reviewed") AND translated_text <> "" LIMIT 1',
+                'SELECT 1 FROM %i WHERE language_code = %s AND status IN ("published", "reviewed") AND translated_text <> "" LIMIT 1',
                 Tables::translations(),
                 $languageCode
             )
         );
-        self::$translationPresenceCache[$languageCode] = $count > 0;
+        self::$translationPresenceCache[$languageCode] = $found > 0;
         return self::$translationPresenceCache[$languageCode];
     }
 
